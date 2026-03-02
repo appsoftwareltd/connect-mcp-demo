@@ -1,0 +1,58 @@
+# Weather Tool
+# No OAuth required — uses the Google API key from server config directly.
+
+### Initialize MCP session
+# @name initSession
+POST {{baseUrl}}/mcp?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}
+Content-Type: application/json
+
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+        "protocolVersion": "2024-11-05",
+        "capabilities": {},
+        "clientInfo": { "name": "rest-client", "version": "1.0" }
+    }
+}
+
+###
+
+@sessionId = {{initSession.response.headers.mcp-session-id}}
+
+### get_weather — get current conditions for a location
+POST {{baseUrl}}/mcp?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}
+Content-Type: application/json
+mcp-session-id: {{sessionId}}
+
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+        "name": "get_weather",
+        "arguments": {
+            "location": "London, UK"
+        }
+    }
+}
+
+###
+
+### get_weather — by postcode
+POST {{baseUrl}}/mcp?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}
+Content-Type: application/json
+mcp-session-id: {{sessionId}}
+
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+        "name": "get_weather",
+        "arguments": {
+            "location": "SW1A 1AA"
+        }
+    }
+}

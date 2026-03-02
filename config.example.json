@@ -1,0 +1,16 @@
+{
+    "providers": {
+        "google": {
+            "apiKey": "your-google-api-key",
+            "oauthClientId": "your-oauth-client-id.apps.googleusercontent.com",
+            "oauthClientSecret": "your-oauth-client-secret"
+        }
+    },
+    "apiKeys": [
+        {
+            "id": "00000000-0000-0000-0000-000000000010",
+            "name": "client-key-1",
+            "secret": "change-me-api-key"
+        }
+    ]
+}

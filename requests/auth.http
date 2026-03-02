@@ -1,0 +1,5 @@
+### Initiate Google OAuth flow
+# NOTE: Open this URL in a browser — it redirects to Google's consent screen.
+# After consent, tokens are saved automatically and the browser shows a success message.
+# Tokens are associated with the API key used here.
+GET {{baseUrl}}/auth/google?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}

@@ -1,0 +1,10 @@
+{
+    "rest-client.environmentVariables": {
+        "$shared": {
+            "baseUrl": "http://localhost:3000"
+        }
+    },
+    "rest-client.defaultHeaders": {
+        "Accept": "application/json, text/event-stream"
+    }
+}

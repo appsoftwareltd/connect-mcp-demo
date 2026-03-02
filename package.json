@@ -1,0 +1,46 @@
+{
+  "name": "connect-mcp",
+  "version": "1.0.0",
+  "description": "Connect MCP server for Google Calendar, Tasks, and Weather",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "encrypt": "sops --encrypt --input-type binary --output-type binary --output .env.enc .env",
+    "decrypt": "sops --decrypt --input-type binary --output-type binary --output .env .env.enc"
+  },
+  "keywords": [
+    "mcp",
+    "google",
+    "calendar",
+    "tasks",
+    "weather"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "googleapis": "^171.4.0",
+    "kysely": "^0.28.11",
+    "pg": "^8.19.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.1",
+    "@types/pg": "^8.16.0",
+    "eslint": "^10.0.2",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  }
+}

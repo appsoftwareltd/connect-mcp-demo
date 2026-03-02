@@ -1,0 +1,79 @@
+# Tasks Tools
+# Step 1: Run "Initialize MCP session" first.
+
+### Initialize MCP session
+# @name initSession
+POST {{baseUrl}}/mcp?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}
+Content-Type: application/json
+
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+        "protocolVersion": "2024-11-05",
+        "capabilities": {},
+        "clientInfo": { "name": "rest-client", "version": "1.0" }
+    }
+}
+
+###
+
+@sessionId = {{initSession.response.headers.mcp-session-id}}
+
+### list_task_lists — list all task lists
+POST {{baseUrl}}/mcp?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}
+Content-Type: application/json
+mcp-session-id: {{sessionId}}
+
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+        "name": "list_task_lists",
+        "arguments": {}
+    }
+}
+
+###
+
+### list_tasks — list tasks in the default task list
+POST {{baseUrl}}/mcp?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}
+Content-Type: application/json
+mcp-session-id: {{sessionId}}
+
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+        "name": "list_tasks",
+        "arguments": {
+            "taskListId": "@default",
+            "showCompleted": false,
+            "maxResults": 20
+        }
+    }
+}
+
+###
+
+### get_task — fetch a single task by ID
+# Replace TASK_LIST_ID and TASK_ID with values from list_task_lists / list_tasks above.
+POST {{baseUrl}}/mcp?apiKeyId={{$dotenv REST_API_KEY_ID}}&apiKeySecret={{$dotenv REST_API_KEY_SECRET}}
+Content-Type: application/json
+mcp-session-id: {{sessionId}}
+
+{
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+        "name": "get_task",
+        "arguments": {
+            "taskListId": "@default",
+            "taskId": "TASK_ID"
+        }
+    }
+}

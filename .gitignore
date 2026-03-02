@@ -1,0 +1,23 @@
+# Synchrotron files
+
+*.sync
+*conflict*
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+config.json
+
+# Agent working files
+agents/
+AGENTS.md
+
+# Log files
+
+*.log
